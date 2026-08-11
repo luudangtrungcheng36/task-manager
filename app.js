@@ -11,7 +11,19 @@ addButton.addEventListener("click", function () {
     }
 
     const taskItem = document.createElement("li");
-    taskItem.textContent = taskName;
+
+    const taskText = document.createElement("span");
+    taskText.textContent = taskName;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Xóa";
+
+    deleteButton.addEventListener("click", function () {
+        taskItem.remove();
+    });
+
+    taskItem.appendChild(taskText);
+    taskItem.appendChild(deleteButton);
     taskList.appendChild(taskItem);
 
     taskInput.value = "";
